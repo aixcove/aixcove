@@ -1,7 +1,7 @@
 ---
 title: AnythingLLM评测2026：私有RAG、本地模型与适用性
 date: '2026-04-19T16:08:23'
-modified: '2026-09-23T10:00:00'
+modified: '2026-11-25'
 slug: anythingllm
 description: AnythingLLM 是免费开源的私有文档对话、RAG 与本地模型工作区。本文评测自托管取舍，并与 Open WebUI 对比适用场景。
 categories:
@@ -21,8 +21,8 @@ featured: false
 </ul>
 <h2>三种部署方式：桌面版、Docker 与云托管</h2>
 <p>桌面版覆盖 Windows、macOS 和 Linux，免费开箱即用：内置向量存储、可直连 Ollama 跑本地模型。但它设计上就是单用户，做不了团队共享。</p>
-<p>Docker 自托管是面向团队的免费社区路线。一个容器加一个持久化卷就能拿到全部功能，包括多用户模式，代价只是一台便宜 VPS 和你自己的运维投入。</p>
-<p>云托管是省事方案。按官网定价页（核对于 2026 年 9 月）：Basic 每月 50 美元，含私有实例与自定义子域名；Pro 每月 99 美元，含优先资源与 72 小时支持 SLA；Enterprise 按报价定制，含本地化部署、SSO、RBAC 与自定义集成。模型 API 费用另算。</p>
+<p>Docker 自托管提供面向团队的免费社区部署方式，支持多用户模式。持久化存储、访问权限与升级需要自己管理。不要把 Enterprise 服务报价中列出的每项能力，都当成社区部署已经包含的功能。</p>
+<p>2026-11-25 重新核对<a href="https://anythingllm.com/pricing" rel="nofollow">官方云服务价目页</a>，Basic 仍为每月 50 美元，含私有实例与自定义子域名；Pro 每月 99 美元，含优先资源与 72 小时支持 SLA；Enterprise 按报价，列有本地部署支持、SSO、RBAC 与自定义集成。需要自备模型 API Key，模型提供方的费用另计。本轮核对公开条款，没有购买订阅实测。</p>
 <h2>多用户与权限</h2>
 <p>自托管实例可跑在单用户或多用户模式。开启后创建的第一个账号就是管理员，拥有系统、日志与分析的完整权限。角色固定为三档：admin、manager 和 default。manager 可以管理所有工作区，但不能改系统级的模型、嵌入和向量库设置；default 用户只能在被加入的工作区里对话。角色固定而非细粒度自定义。</p>
 <h2>支持的模型后端与向量库</h2>
@@ -35,6 +35,12 @@ featured: false
 <h2>限制与取舍</h2>
 <p>运维、升级、备份与安全都落在你身上。RAG 效果依赖切分、检索质量与模型能力，索引不佳时答案会跑偏。多用户的权限与审计要自己维护。不想管基础设施就选托管平台。</p>
 <h2>谁适合用 AnythingLLM？</h2>
-<p>它适合想低成本搭建内部知识助手、不想被闭源 SaaS 锁定的中小团队，以及对数据敏感的医疗、金融、法律行业。个人开发者也能用它做本地文档问答。</p>
+<p>它适合愿意自行管理文档存储、模型连接和权限的团队。涉及敏感或受监管材料时，应另外审查访问控制、提供方政策与保留要求，安装应用本身不能证明已满足合规要求。个人用户可用桌面版做本地文档问答。</p>
 <h2>AnythingLLM 与替代方案</h2>
-<p>AnythingLLM 面向团队协作、RAG 与广泛模型兼容；<a href="/zh/open-webui-vs-anythingllm-which-self-hosted-ai-ui-fits-you-in-2026/">Open WebUI</a> 更偏单人本地模型聊天界面；PrivateGPT 则聚焦私有文档推理。更多选择见<a href="/zh/best-anythingllm-alternatives-in-2026-2/">AnythingLLM 替代品指南</a>。</p>
+<p>选择时应比较自己的文档处理流程、模型连接与访问控制需求，不要单凭界面就判断是否私密。可参考站内的<a href="/zh/open-webui-vs-anythingllm-which-self-hosted-ai-ui-fits-you-in-2026/">Open WebUI 对比</a>与<a href="/zh/best-anythingllm-alternatives-in-2026-2/">AnythingLLM 替代品指南</a>，部署前再核对相应项目的现行文档。</p>
+<h2>装在本地之后，还要查数据会发给谁</h2>
+<p>文件可以存在自己的机器上，同时调用云端大模型、云端嵌入服务或远程向量库。上传机密材料前，要分别查看实际选中的提供方。只确认大模型在本地运行，还不足以证明文档嵌入或启用的工具也不会联网。</p>
+<p>官方<a href="https://docs.anythingllm.com/installation-desktop/privacy" rel="nofollow">桌面版隐私政策</a>说明应用可以离线运行，也说明会收集可在设置中关闭的匿名使用统计。聊天记录保存在本地，不等于第三方模型服务商承诺不保留请求。本页没有实测隔离网络部署。</p>
+<h2>移出工作区，文档仍可能留在资料库</h2>
+<p>2026-11-25 核对的官方<a href="https://docs.anythingllm.com/features/privacy-and-data-handling" rel="nofollow">隐私与数据处理说明</a>明确区分两种操作。把文档从某个工作区移除，会删除该工作区中的向量，但原文仍留在 My Documents，方便其他工作区复用。从 My Documents 删除，才会在应用内删除解析后的原文和缓存嵌入，并将它从全部工作区移除。</p>
+<p>不希望原文继续留在当前实例时，应核对后一个操作。备份及外部提供方是否还有副本，需要另外检查，应用内删除不能替它们作保证。本轮新增内容核查的是公开价格及数据处理流程，没有把文档核查写成实际部署性能测试。</p>

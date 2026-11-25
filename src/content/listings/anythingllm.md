@@ -1,7 +1,7 @@
 ---
 title: 'AnythingLLM Review 2026: Private RAG, Local Models & Fit'
 date: '2026-04-19T16:08:23'
-modified: '2026-09-23T10:00:00'
+modified: '2026-11-25'
 slug: anythingllm
 description: AnythingLLM is a free open-source workspace for private document chat, RAG, and local models. Review its self-hosting trade-offs and fit versus Open WebUI.
 categories:
@@ -21,8 +21,8 @@ featured: false
 </ul>
 <h2>Three Ways to Deploy: Desktop, Docker, or Cloud</h2>
 <p>The desktop app for Windows, macOS, and Linux is free and bundles built-in vector storage, an Ollama connection for local models, and unlimited workspaces. It is single-user by design, so it does not fit team sharing.</p>
-<p>Docker self-hosting is the free community path for teams. One container plus a persistent volume gives you the full feature set, including multi-user mode, at the cost of a modest VPS and your own ops work.</p>
-<p>The hosted cloud is the managed option. Per the official pricing page checked September 2026: Basic at $50 per month for a private instance with a custom subdomain, Pro at $99 per month with priority resources and a 72-hour support SLA, and Enterprise by quote for on-premise deployment with SSO, RBAC, and custom integrations. Model API costs sit on top.</p>
+<p>Docker self-hosting is the free community path for teams, including multi-user mode. You manage its persistent storage, access controls and upgrades. Do not assume that every option in the quoted Enterprise service is included in the community deployment.</p>
+<p>The <a href="https://anythingllm.com/pricing" rel="nofollow">official cloud pricing page</a>, rechecked on 25 November 2026, still lists Basic at $50 per month for a private instance and custom subdomain, Pro at $99 per month with priority resources and a 72-hour support SLA, and Enterprise by quote for on-premise support, SSO, RBAC and custom integrations. Bring your own model API key; model-provider charges are separate. This check covers published terms, not a purchased subscription.</p>
 <h2>Multi-User and Permissions</h2>
 <p>Self-hosted instances run in single-user or multi-user mode. The first account created in multi-user mode is the administrator, with full access to the system, logs, and analytics. Three fixed roles exist. Managers can manage all workspaces except system-level LLM, embedder, and vector database settings; default users can only chat in workspaces they are explicitly added to. Roles are fixed rather than fine-grained.</p>
 <h2>Supported LLM Backends and Vector Databases</h2>
@@ -35,6 +35,12 @@ featured: false
 <h2>Limitations and Trade-offs</h2>
 <p>Ops, upgrades, backups, and security are on you. RAG quality depends on chunking, retrieval quality, and model ability; poor indexing leads to off-target answers. Permissions and auditing in multi-user setups are yours to maintain. If you want zero infrastructure work, a hosted platform is easier.</p>
 <h2>Who Should Use AnythingLLM?</h2>
-<p>It suits small and mid-size teams that want an internal knowledge assistant without closed-SaaS cost, and privacy-sensitive fields such as healthcare, finance, and legal. Enthusiasts get a friendly interface for document Q&amp;A on local models.</p>
+<p>It suits teams willing to run their own document assistant and manage its storage and model connections. Sensitive or regulated documents need a separate review of access controls, provider policies and retention requirements. Installing the application does not establish compliance. Individuals can use the desktop edition for local document Q&amp;A.</p>
 <h2>AnythingLLM vs Alternatives</h2>
-<p>AnythingLLM targets team collaboration, RAG, and broad model compatibility; <a href="/open-webui-vs-anythingllm-which-self-hosted-ai-ui-fits-you-in-2026/">Open WebUI</a> is more of a single-user local chat interface, while PrivateGPT focuses on private document reasoning. For more picks see the <a href="/best-anythingllm-alternatives-in-2026-2/">AnythingLLM alternatives guide</a>.</p>
+<p>Compare the document workflow, provider connections and access controls you actually need rather than assuming one interface is inherently private. The <a href="/open-webui-vs-anythingllm-which-self-hosted-ai-ui-fits-you-in-2026/">Open WebUI comparison</a> and <a href="/best-anythingllm-alternatives-in-2026-2/">AnythingLLM alternatives guide</a> cover the surrounding options; check each project's current deployment documentation before choosing.</p>
+<h2>Local installation and an offline data path</h2>
+<p>These are separate checks. An instance can store its files locally while calling a hosted LLM, a cloud embedder or a remote vector database. Review each configured provider before uploading confidential material. Local inference alone does not establish that the embedding step or an enabled tool stays local.</p>
+<p>The <a href="https://docs.anythingllm.com/installation-desktop/privacy" rel="nofollow">desktop privacy policy</a> says the app can run offline and describes anonymous usage telemetry that can be disabled in settings. A locally stored chat is not a promise about a third-party model provider's retention rules. This article has not tested an air-gapped deployment.</p>
+<h2>Removing a workspace document does not erase the library copy</h2>
+<p>The <a href="https://docs.anythingllm.com/features/privacy-and-data-handling" rel="nofollow">official privacy and data-handling guide</a>, checked on 25 November 2026, distinguishes two actions. Removing a document from one workspace deletes its vectors from that workspace, but keeps the document in My Documents for reuse. Deleting it from My Documents removes the parsed source and cached embeddings from the application and removes it from every workspace.</p>
+<p>Use the latter action when the source should no longer remain in this instance. Separately check your backups and any connected provider's records; the application action does not prove those copies have been erased. The additions here verify published pricing and data-handling instructions, not the performance of a deployed installation.</p>
