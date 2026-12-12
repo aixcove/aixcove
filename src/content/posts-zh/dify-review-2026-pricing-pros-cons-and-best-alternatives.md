@@ -1,7 +1,7 @@
 ---
 title: Dify评测2026：价格、优缺点及最佳替代品
 date: '2026-05-07T09:09:56'
-modified: '2026-08-11T19:14:39'
+modified: '2026-12-12T01:30:00Z'
 slug: dify-review-2026-pricing-pros-cons-and-best-alternatives
 description: 'Dify把工作流、RAG、智能体和API发布打包进一个开源平台。它在哪里省心、哪里难缠、实际要花多少钱，这篇评测讲清楚。'
 categories:
@@ -9,6 +9,14 @@ categories:
 featured: /uploads/2026/05/image-1-959d12aa-671e-404c-bb6e-c9340a7d2ce7.jpg
 wpId: 768
 ---
+<h2>2026 年 12 月更新，分清云版配额与安全公告</h2>
+<p>本页于 2026-12-12 对照 Dify 的<a href="https://dify.ai/pricing" rel="nofollow noopener">现行价目表</a>、<a href="https://dify.ai/blog/dify-cloud-plan-updates-december-2026" rel="nofollow noopener">套餐调整公告</a>及<a href="https://dify.ai/blog/dify-cloud-model-plugins-security-update" rel="nofollow noopener">12 月 11 日安全通告</a>复核。Professional 和 Team 目前展示的工作区年费仍为 590 美元和 1,590 美元。下面的新配额有明确生效日，今天不能全部当作已经执行的限制。</p>
+<p><strong>2026-12-17 起</strong>，API 与 Web App 共用工作区每分钟请求上限，Sandbox 为 50 RPM，Professional 为 300，Team 为 600；Team 知识文档额度从 1,000 增至 5,000。届时新建的 Sandbox 每自然月有 500 次 App Runs，Trigger Events 总额度为 1,000 次且不按月重置。此前创建的 Sandbox 保留 3,000 次总触发额度，其每月 500 次 App Runs 限制到 <strong>2027-01-01 00:00 UTC</strong> 才开始。自己带模型 API Key 也会消耗 App Runs。付费档目前没有月度 App Runs 上限，但仍有 RPM 限制，不能继续笼统宣传付费 API 无任何速率限制。</p>
+<p>另一份公告涉及 <strong>2026-12-08 至 12-10（UTC）Dify Cloud</strong> 的部分模型插件遭未授权修改，存在模型供应商 API Key 暴露风险。官方称已隔离受影响运行实例并恢复插件，通过 cloud@dify.ai 通知可能受影响的工作区所有者；收到相应通知的用户应撤销并轮换相关密钥，也检查其他复用该凭据的系统。官方明确说明，自托管 Community、企业本地部署、GitHub 插件源码及已发布的 Marketplace 插件不受本次事件影响。不能把云版事件扩大成所有自托管安装均被入侵，也不能在没有相应通知时断定某个账户受影响。</p>
+<h3>部署私有知识库时要另算资源和权限</h3>
+<p>现行<a href="https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose" rel="nofollow noopener">Docker Compose 指南</a>要求至少 2 核 CPU、4GiB 内存及 Compose 2.35.0 或以上；macOS 的 Docker Desktop 虚拟机建议至少分配 2 个 vCPU 和 8GiB 内存。部署时选择正式发布标签，并使用该版本配套的配置模板，避免照搬不匹配的 main 分支命令。当前文档还要求配置 Agent 本地沙箱令牌。对外开放前应更换数据库、Redis、沙箱、向量库和插件等凭据；已有数据库应先在数据库服务端改密码，再更新环境值。应用最低配置不包含本地模型权重和推理所需资源。</p>
+<p><a href="https://github.com/langgenius/dify/blob/main/LICENSE" rel="nofollow noopener">仓库许可证</a>允许满足条件的商业使用，但将一个工作区定义为一个租户，多租户环境需取得书面授权，前端 Logo 与版权标识也受限制。内部部署并不能自动豁免任意多工作区托管或去品牌要求。本次仅核对公开文档与公告，没有声称重新部署、运行基准测试或完成安全审计。</p>
+
 <h2>Dify评测2026：价格、优缺点与最佳替代方案</h2>
 <p>如果你想要一个平台来构建AI工作流、RAG应用、内部助手和基于API的工具，而不需要手动把所有东西串联起来，Dify值得一试。但问题也很直接：它不是最轻量的选择，而且一旦团队认真使用托管版本，它也不是最便宜的。</p>
 <p>这才是大多数Dify评测搜索背后真正的问题。不是“它厉害吗？”它确实厉害。更好的问题是，它是否适合你的团队实际交付AI产品的方式。</p>
@@ -24,7 +32,7 @@ wpId: 768
 <p>Dify Cloud在其<a href="https://dify.ai/pricing">定价页面</a>上有三个公开层级：</p>
 <ul>
 <li><strong>Sandbox：</strong>免费，包含200条消息额度、1个工作区、1名成员、5个应用、50个知识文档、50 MB知识存储和30天日志历史。</li>
-<li><strong>Professional：</strong>每个工作区每月59美元，包含3名团队成员、50个应用、500个知识文档、5 GB知识存储、无限日志历史，且无Dify API速率限制。</li>
+<li><strong>Professional：</strong>每个工作区每月59美元，包含3名团队成员、50个应用、500个知识文档、5 GB知识存储、无限日志历史，现行价格页仍列无 API 速率限制，但 2026-12-17 起按新 RPM 上限执行。</li>
 <li><strong>Team：</strong>每个工作区每月159美元，包含50名团队成员、200个应用、1,000个知识文档、20 GB知识存储、无限触发事件和更高吞吐量。</li>
 </ul>
 <p>还有一个自托管的社区版，如果你已经运行自己的基础设施，这会大幅改变成本结构。</p>
@@ -36,7 +44,7 @@ wpId: 768
 <p>它的可视化画布是为实际编排设计的，不只是演示流程。你可以路由提示、连接工具、引入知识、处理模型调用，并将结果发布为应用或API。对于想要先原型化然后在生产环境中保持同一环境的团队来说，这一点很重要。</p>
 <h3>2. RAG内置于产品中，而非事后添加</h3><p>Dify的RAG管道是其一大卖点。平台支持文档导入和检索工作流，其文档和GitHub资料明确提到支持PDF和PPT等常见文件类型。如果你的使用场景涉及内部文档、产品手册、支持知识库或销售赋能内容，Dify比那些只处理聊天流程的工具更合适。</p>
 <h3>3. 同时支持云和自托管部署</h3>
-<p>对于重视控制权的买家来说，Dify在这里显得有吸引力。你可以从托管云产品开始，也可以自己运行社区版。Dify的<a href="https://docs.dify.ai/en/self-host/quick-start/docker-compose">自托管文档</a>列出最低2个CPU核心和4 GiB内存，默认的Docker Compose配置会启动多个核心和支持服务。所以，自托管是真实可行的。但它不等于运行一个轻量级的单二进制本地应用。</p>
+<p>对于重视控制权的买家来说，Dify在这里显得有吸引力。你可以从托管云产品开始，也可以自己运行社区版。Dify的<a href="https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose">自托管文档</a>列出最低2个CPU核心和4 GiB内存，默认的Docker Compose配置会启动多个核心和支持服务。所以，自托管是真实可行的。但它不等于运行一个轻量级的单二进制本地应用。</p>
 <p>对许多团队来说，这仍然是加分项。你可以更好地控制数据位置、模型连接方式，以及系统如何融入你的技术栈。</p>
 <h3>4. 模型和部署选项广泛</h3>
 <p>Dify支持多种模型提供商，包括主流托管模型和兼容OpenAI的端点。它还为你构建的应用提供API接口。这比那些原型阶段好玩、但后期难以集成到产品或内部工作流的工具更有实际优势。</p>

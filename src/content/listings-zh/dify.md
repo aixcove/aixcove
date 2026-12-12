@@ -1,7 +1,7 @@
 ---
 title: Dify
 date: '2026-04-19T14:42:28'
-modified: '2026-08-25T12:30:00'
+modified: '2026-12-12T01:30:00Z'
 slug: dify
 description: Dify 是开源平台，用于可视化 AI 应用工作流、RAG、智能体与模型集成。本文讲实际操作优势、限制与自托管要点。
 categories:
@@ -10,8 +10,16 @@ wpId: 638
 image: /uploads/2026/04/dify-4.jpg
 featured: false
 ---
+<h2>2026 年 12 月更新，分清云版配额与安全公告</h2>
+<p>本页于 2026-12-12 对照 Dify 的<a href="https://dify.ai/pricing" rel="nofollow noopener">现行价目表</a>、<a href="https://dify.ai/blog/dify-cloud-plan-updates-december-2026" rel="nofollow noopener">套餐调整公告</a>及<a href="https://dify.ai/blog/dify-cloud-model-plugins-security-update" rel="nofollow noopener">12 月 11 日安全通告</a>复核。Professional 和 Team 目前展示的工作区年费仍为 590 美元和 1,590 美元。下面的新配额有明确生效日，今天不能全部当作已经执行的限制。</p>
+<p><strong>2026-12-17 起</strong>，API 与 Web App 共用工作区每分钟请求上限，Sandbox 为 50 RPM，Professional 为 300，Team 为 600；Team 知识文档额度从 1,000 增至 5,000。届时新建的 Sandbox 每自然月有 500 次 App Runs，Trigger Events 总额度为 1,000 次且不按月重置。此前创建的 Sandbox 保留 3,000 次总触发额度，其每月 500 次 App Runs 限制到 <strong>2027-01-01 00:00 UTC</strong> 才开始。自己带模型 API Key 也会消耗 App Runs。付费档目前没有月度 App Runs 上限，但仍有 RPM 限制，不能继续笼统宣传付费 API 无任何速率限制。</p>
+<p>另一份公告涉及 <strong>2026-12-08 至 12-10（UTC）Dify Cloud</strong> 的部分模型插件遭未授权修改，存在模型供应商 API Key 暴露风险。官方称已隔离受影响运行实例并恢复插件，通过 cloud@dify.ai 通知可能受影响的工作区所有者；收到相应通知的用户应撤销并轮换相关密钥，也检查其他复用该凭据的系统。官方明确说明，自托管 Community、企业本地部署、GitHub 插件源码及已发布的 Marketplace 插件不受本次事件影响。不能把云版事件扩大成所有自托管安装均被入侵，也不能在没有相应通知时断定某个账户受影响。</p>
+<h3>部署私有知识库时要另算资源和权限</h3>
+<p>现行<a href="https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose" rel="nofollow noopener">Docker Compose 指南</a>要求至少 2 核 CPU、4GiB 内存及 Compose 2.35.0 或以上；macOS 的 Docker Desktop 虚拟机建议至少分配 2 个 vCPU 和 8GiB 内存。部署时选择正式发布标签，并使用该版本配套的配置模板，避免照搬不匹配的 main 分支命令。当前文档还要求配置 Agent 本地沙箱令牌。对外开放前应更换数据库、Redis、沙箱、向量库和插件等凭据；已有数据库应先在数据库服务端改密码，再更新环境值。应用最低配置不包含本地模型权重和推理所需资源。</p>
+<p><a href="https://github.com/langgenius/dify/blob/main/LICENSE" rel="nofollow noopener">仓库许可证</a>允许满足条件的商业使用，但将一个工作区定义为一个租户，多租户环境需取得书面授权，前端 Logo 与版权标识也受限制。内部部署并不能自动豁免任意多工作区托管或去品牌要求。本次仅核对公开文档与公告，没有声称重新部署、运行基准测试或完成安全审计。</p>
+
 <h2>Dify 是什么</h2>
-<p>Dify 是一个开源的 LLM 应用构建与运营平台，能做聊天助手、企业内部知识问答、基于自有文档的 RAG 检索，也能编排多步骤的 Agent 工作流。它把本来要自己拼装的东西——开发框架、向量库、各家模型 API、前端界面——整合进一个 Web 控制台：在这里设计应用、管理知识库、切换模型，最后以 API 或托管网页应用的形式发布。产品由 LangGenius 开发，源码在 <code>github.com/langgenius/dify</code>，星标约 15.3 万，既可以用官方云服务，也可以用 Docker 自托管。</p>
+<p>Dify 是一个开源的 LLM 应用构建与运营平台，能做聊天助手、企业内部知识问答、基于自有文档的 RAG 检索，也能编排多步骤的 Agent 工作流。它把本来要自己拼装的东西——开发框架、向量库、各家模型 API、前端界面——整合进一个 Web 控制台：在这里设计应用、管理知识库、切换模型，最后以 API 或托管网页应用的形式发布。产品由 LangGenius 开发，源码在 <code>github.com/langgenius/dify</code>，既可以用官方云服务，也可以用 Docker 自托管。</p>
 <h2>实际能用到什么</h2>
 <ul>
 <li><strong>可视化工作流编排。</strong>在画布上把 LLM 节点、条件分支、代码块、HTTP 请求和工具调用串成 Agent 工作流。不懂工程的人能看懂流程图，工程师在画布不够用时可以退回代码节点。</li>
@@ -30,7 +38,7 @@ featured: false
 <li><strong>Enterprise（定制）。</strong>SSO、商业授权、多工作区、协商 SLA 和官方支持。</li>
 </ul>
 <p>有个细节要弄清：消息额度覆盖的是 OpenAI、Anthropic、Gemini、xAI、通义这些供应商的模型调用，额度用完后切换到自己的 API 密钥，token 费用直接向模型厂付。所以真实预算是套餐费加模型消耗。</p>
-<p>Community Edition 是免费的自托管版本：公共仓库的全部核心功能、单一工作区、Docker Compose 部署。许可证基于 Apache 2.0 附加两条——未经书面授权不得用源码做多租户服务；使用其前端时不得移除或修改 Logo 和版权信息，除非购买商业授权。对内部部署来说，这两条基本不影响。</p>
+<p>Community Edition 是免费的自托管版本：公共仓库的全部核心功能、单一工作区、Docker Compose 部署。许可证基于 Apache 2.0 附加两条——未经书面授权不得用源码做多租户服务；使用其前端时不得移除或修改 Logo 和版权信息，除非购买商业授权。内部部署也要遵守工作区数量和前端标识的条件。</p>
 <h2>适合谁</h2>
 <p>Dify 适合同时养着好几个 AI 应用、又请不起平台团队的组织：统一公司内部助手建设方式的工具团队，没有 ML 工程师但要上线客服机器人的小组，以及维护多个客户项目、没法每次都交付裸代码的代理商。数据合规要求自托管的场景也合适。如果业务逻辑确实特殊，<a href="/zh/listing/langgraph/">LangGraph</a> 或 <a href="/zh/listing/langchain/">LangChain</a> 这类代码优先的方案控制力更强；想要更轻的可视化替代品可以看 <a href="/zh/listing/flowise/">Flowise</a>。</p>
 <h2>需要知道的限制</h2>

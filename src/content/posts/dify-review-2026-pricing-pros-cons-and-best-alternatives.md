@@ -1,7 +1,7 @@
 ---
 title: 'Dify Review 2026: Pricing, Pros, Cons, and Best Alternatives'
 date: '2026-05-07T09:09:56'
-modified: '2026-08-11T19:14:39'
+modified: '2026-12-12T01:30:00Z'
 slug: dify-review-2026-pricing-pros-cons-and-best-alternatives
 description: 'Dify bundles workflows, RAG, agents, and API publishing into one open-source platform. Where it earns its keep, where it fights you, and what it costs.'
 categories:
@@ -9,6 +9,14 @@ categories:
 featured: /uploads/2026/05/image-1-959d12aa-671e-404c-bb6e-c9340a7d2ce7.jpg
 wpId: 768
 ---
+<h2>December 2026 update: Cloud limits and a separate security advisory</h2>
+<p>Checked on 12 December 2026 against Dify's <a href="https://dify.ai/pricing" rel="nofollow noopener">current pricing</a>, <a href="https://dify.ai/blog/dify-cloud-plan-updates-december-2026" rel="nofollow noopener">plan-update announcement</a> and <a href="https://dify.ai/blog/dify-cloud-model-plugins-security-update" rel="nofollow noopener">11 December security advisory</a>. The currently displayed Professional and Team annual prices remain $590 and $1,590 per workspace. The announced changes below are future-effective, not limits already applied to every workspace today.</p>
+<p>On <strong>17 December 2026</strong>, shared API and Web App request limits become 50 RPM on Sandbox, 300 on Professional and 600 on Team. Team's knowledge-document allowance increases from 1,000 to 5,000. New Sandbox workspaces receive 500 App Runs per calendar month and 1,000 Trigger Events in total; the trigger allowance does not reset monthly. Workspaces created before 17 December keep 3,000 total Trigger Events, while their 500 monthly App Runs limit begins <strong>1 January 2027 at 00:00 UTC</strong>. The monthly run counter also applies when you bring your own model-provider API key. Paid plans currently have no monthly App Runs ceiling; that does not remove RPM limits.</p>
+<p>Dify separately reports unauthorized modification of certain model plugins on <strong>Dify Cloud between 8 and 10 December 2026 (UTC)</strong>, creating a risk of model-provider API-key exposure. It says affected runtimes were isolated, plugins restored, and potentially affected workspace owners notified from cloud@dify.ai. Those recipients should revoke and rotate the relevant provider keys and review other systems using the same credentials. The advisory explicitly excludes self-hosted Community and Enterprise on-premises deployments, GitHub plugin source and published Marketplace plugins. Do not generalize the Cloud incident to every self-hosted installation, or infer that an individual workspace was affected without the relevant notice.</p>
+<h3>For a private knowledge-base deployment</h3>
+<p>The current <a href="https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose" rel="nofollow noopener">Docker Compose guide</a> lists at least 2 CPU cores, 4 GiB RAM and Compose 2.35.0 or newer; Docker Desktop on macOS should have at least 2 vCPUs and 8 GiB allocated. Choose a released Git tag and use its matching configuration templates rather than copying commands from an unrelated main-branch revision. Current documentation also requires an agent local-sandbox token. Secure database, Redis, sandbox, vector-store and plugin credentials before exposure; an existing database password must be changed on the database server before matching the environment setting. Model weights and inference resources are separate from this application-stack minimum.</p>
+<p>The <a href="https://github.com/langgenius/dify/blob/main/LICENSE" rel="nofollow noopener">repository licence</a> permits commercial use subject to its conditions. Operating a multi-tenant environment requires written authorisation, and a tenant is defined as a workspace. Frontend logo/copyright conditions also apply. Internal use is not a blanket exemption for arbitrary multiple-workspace hosting or rebranding. These notes verify documentation and announced rules; they do not report a new deployment or security test.</p>
+
 
 <h2>Dify Review 2026: Pricing, Pros, Cons, and Best Alternatives</h2>
 <p>Dify is worth using if you want one platform to build AI workflows, RAG apps, internal copilots, and API-backed tools without wiring everything together by hand. The catch is simple: it is not the lightest option, and it is not the cheapest once a team starts using the hosted version seriously.</p>
@@ -26,7 +34,7 @@ wpId: 768
 <p>Dify Cloud has three public tiers on its <a href="https://dify.ai/pricing">pricing page</a>:</p>
 <ul>
 <li><strong>Sandbox:</strong> Free, with 200 message credits, 1 workspace, 1 member, 5 apps, 50 knowledge documents, 50 MB of knowledge storage, and 30 days of log history.</li>
-<li><strong>Professional:</strong> $59 per workspace per month, with 3 team members, 50 apps, 500 knowledge documents, 5 GB knowledge storage, unlimited log history, and no Dify API rate limit.</li>
+<li><strong>Professional:</strong> $59 per workspace per month, with 3 team members, 50 apps, 500 knowledge documents, 5 GB knowledge storage, unlimited log history, and the current pricing-page API terms (new RPM limits begin 17 December 2026).</li>
 <li><strong>Team:</strong> $159 per workspace per month, with 50 team members, 200 apps, 1,000 knowledge documents, 20 GB knowledge storage, unlimited trigger events, and higher throughput.</li>
 </ul>
 <p>There is also a self-hosted community edition, which changes the economics quite a bit if you already run your own infrastructure.</p>
@@ -39,7 +47,7 @@ wpId: 768
 <h3>2. RAG is built into the product, not bolted on</h3>
 <p>Dify’s RAG pipeline is one of its stronger selling points. The platform supports document ingestion and retrieval workflows, and its docs and GitHub materials call out support for common file types such as PDFs and PPTs. If your use case involves internal docs, product manuals, support knowledge, or sales enablement content, Dify makes more sense than a tool that only handles chat flows.</p>
 <h3>3. It supports both cloud and self-hosted setups</h3>
-<p>This is where Dify gets interesting for buyers who care about control. You can start in the hosted cloud product, or run the community edition yourself. Dify’s <a href="https://docs.dify.ai/en/self-host/quick-start/docker-compose">self-host documentation</a> lists a minimum of 2 CPU cores and 4 GiB RAM, and the default Docker Compose stack spins up multiple core and support services. So yes, self-hosting is real. No, it is not the same as running a tiny single-binary local app.</p>
+<p>This is where Dify gets interesting for buyers who care about control. You can start in the hosted cloud product, or run the community edition yourself. Dify’s <a href="https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose">self-host documentation</a> lists a minimum of 2 CPU cores and 4 GiB RAM, and the default Docker Compose stack spins up multiple core and support services. So yes, self-hosting is real. No, it is not the same as running a tiny single-binary local app.</p>
 <p>For many teams, that is still a plus. You get more control over data location, model connectivity, and how the system fits into your stack.</p>
 <h3>4. The model and deployment story is broad</h3>
 <p>Dify supports a wide range of model providers, including major hosted models and OpenAI-compatible endpoints. It also exposes APIs for the apps you build. That gives it a practical edge over tools that are fun to prototype with but awkward to integrate into a product or internal workflow later.</p>
