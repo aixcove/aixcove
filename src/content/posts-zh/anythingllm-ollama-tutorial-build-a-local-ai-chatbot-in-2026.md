@@ -1,15 +1,15 @@
 ---
 title: AnythingLLM+Ollama搭建本地AI聊天机器人：7步教程(2026)
 date: '2026-05-24T01:58:57'
-modified: '2026-09-13T12:20:39'
+modified: '2026-12-15T14:27:00'
 slug: anythingllm-ollama-tutorial-build-a-local-ai-chatbot-in-2026
-description: 用AnythingLLM和Ollama在7个步骤内搭建私有文档AI聊天机器人，附配置对比表与常见坑。价格核对于2026年8月。
+description: 用AnythingLLM和Ollama在7个步骤内搭建私有文档AI聊天机器人，附配置对比表与常见坑。附本地模式、容器地址与上下文核查方法。
 categories:
 - ai-tutorials-how-tos
 featured: /uploads/2026/05/anythingllm-ollama-local-ai-chatbot-hero-fc0c0805-f501-4e32-b698-e4d9380ceade.jpg
 wpId: 848
 author: AIX Cove 出品
-source: 官方文档、标注的实测与社区反馈。2026 年 8 月核实。
+source: 2026-12-15 对照 AnythingLLM 与 Ollama 官方文档复核连接和本地模式。
 reviewed: AIX Cove
 ---
 <h2>AnythingLLM Ollama 教程：2026年搭建本地AI聊天机器人</h2>
@@ -45,7 +45,8 @@ reviewed: AIX Cove
 <h2>步骤 2：安装 AnythingLLM</h2>
 <p>你有两个合理选择。桌面应用最适合在自己电脑上测试：安装、选择提供商、创建工作区、上传文档，然后开始提问。</p>
 <p>Docker 版本更适合需要他人访问的服务，或部署在服务器上的场景。开始前有一个网络细节：如果 AnythingLLM 跑在 Docker 里而 Ollama 跑在宿主机上，容器内的 <code>127.0.0.1</code> 指向容器自身，基础URL要改成宿主机地址（Docker Desktop for Mac/Windows 通常用 <code>host.docker.internal</code>；Linux 用宿主机IP或 docker 网桥网关）。当你重视可重复性和可用性时，用 Docker；当你今天就想得到有用答案时，用桌面版。</p>
-<h2>步骤 3：将 AnythingLLM 连接到 Ollama</h2><p>在AnythingLLM内部，打开模型配置区域，选择Ollama作为LLM提供商。关键字段有两个：Ollama基础URL和模型名称。默认设置下，基础URL填<code>http://127.0.0.1:11434</code>（Ollama官方连接文档给出的默认地址）。模型名称必须与你之前拉取的完全一致，比如<code>llama3.2</code>——不确定确切标签时，先运行<code>ollama list</code>查看。保存设置后，先发一条普通聊天消息，确认模型能回复，再去添加文档。</p>
+<h2>步骤 3：将 AnythingLLM 连接到 Ollama</h2><p>在AnythingLLM内部，打开模型配置区域，选择Ollama作为LLM提供商。关键字段有两个：Ollama基础URL和模型名称。两者都直接运行在同一台电脑上时，默认地址为<code>http://127.0.0.1:11434</code>（Ollama官方连接文档给出的默认地址）。模型名称必须与你之前拉取的完全一致，比如<code>llama3.2</code>——不确定确切标签时，先运行<code>ollama list</code>查看。保存设置后，先发一条普通聊天消息，确认模型能回复，再去添加文档。</p>
+<h3>怎么确认文档留在本机？</h3><p>先选本地模型，在 Ollama 服务进程的环境中设置 <code>OLLAMA_NO_CLOUD=1</code>，重启后检查日志是否出现 <code>Ollama cloud disabled: true</code>。这个开关只管 Ollama。另查 AnythingLLM 的嵌入模型、向量库和工作区模型是否都指向本地服务，测试时关闭联网搜索和外部工具。先用不含隐私的样本文档，断开外网后再导入、提问，检查引用能否定位到原文。离线成功只说明该流程不依赖外网，不能证明联网时没有其他请求。</p><p>容器里的 <code>localhost</code> 指向容器自己。使用 Docker Desktop 时可尝试 <code>http://host.docker.internal:11434</code>，但主机上的服务还得允许来自容器的连接。不要为解决连接问题把端口直接开放到公网。</p><p>如果短问题能答、长文档却漏掉段落，先看检索到的原文，再在模型运行时执行 <code>ollama ps</code> 查看实际上下文和模型加载位置。检索结果没有目标段落，应先查文档是否已嵌入正确的工作区；如果段落已召回，再检查对话历史和检索片段是否挤占上下文。加大窗口会占用更多内存。</p><p><a href="https://docs.anythingllm.com/installation-docker/localhost" rel="nofollow">AnythingLLM Docker</a> · <a href="https://docs.ollama.com/faq" rel="nofollow">Ollama FAQ</a> · <a href="https://docs.ollama.com/context-length" rel="nofollow">Context length</a></p>
 <ul>
 <li>提出一个不需要上传文件的基础问题。</li>
 <li>检查响应速度。</li>

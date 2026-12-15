@@ -1,15 +1,15 @@
 ---
 title: 'AnythingLLM + Ollama: Local AI Chatbot in 7 Steps (2026)'
 date: '2026-05-24T01:58:57'
-modified: '2026-09-13T12:20:39'
+modified: '2026-12-15T14:27:00'
 slug: anythingllm-ollama-tutorial-build-a-local-ai-chatbot-in-2026
-description: Build a private document chatbot with AnythingLLM and Ollama in 7 concrete steps, plus a config table and the common pitfalls. Prices checked August 2026.
+description: Build a private document chatbot with AnythingLLM and Ollama in 7 concrete steps, plus a config table and the common pitfalls. Check local mode, Docker and context length.
 categories:
 - ai-tutorials-how-tos
 featured: /uploads/2026/05/anythingllm-ollama-local-ai-chatbot-hero-fc0c0805-f501-4e32-b698-e4d9380ceade.jpg
 wpId: 848
 author: AIX Cove
-source: Official docs, hands-on testing where noted, community feedback. Verified Aug 2026.
+source: Connection and local-mode instructions checked against AnythingLLM and Ollama documentation on 2026-12-15.
 reviewed: AIX Cove
 ---
 
@@ -48,7 +48,8 @@ reviewed: AIX Cove
 <p>You have two sensible options. The desktop app is easiest if you are testing on your own computer: install it, choose providers, create a workspace, upload documents, and start asking questions.</p>
 <p>The Docker version is better if you want a service other people can access, or if the setup should live on a server. One networking note before you start: if AnythingLLM runs in Docker while Ollama runs on the host, <code>127.0.0.1</code> inside the container points at the container itself, so point the base URL at your host address instead (on Docker Desktop for Mac/Windows, <code>host.docker.internal</code> usually works; on Linux, use the host IP or the docker bridge gateway). Use Docker when you care about repeatability and uptime. Use desktop when you care about getting a useful answer today.</p>
 <h2>Step 3: Connect AnythingLLM to Ollama</h2>
-<p>Inside AnythingLLM, open the model configuration area and choose Ollama as the LLM provider. Two fields matter: the Ollama base URL and the model name. With default settings, the base URL is <code>http://127.0.0.1:11434</code> (per the official Ollama connection docs). For the model name, use exactly what you pulled earlier, such as <code>llama3.2</code> — run <code>ollama list</code> if you are unsure of the exact tag. Save the settings, send a plain chat message, and only move on to documents once the model replies.</p>
+<p>Inside AnythingLLM, open the model configuration area and choose Ollama as the LLM provider. Two fields matter: the Ollama base URL and the model name. When both applications run natively on the same machine, the default address is <code>http://127.0.0.1:11434</code> (per the official Ollama connection docs). For the model name, use exactly what you pulled earlier, such as <code>llama3.2</code> — run <code>ollama list</code> if you are unsure of the exact tag. Save the settings, send a plain chat message, and only move on to documents once the model replies.</p>
+<h3>How to check what stays local</h3><p>Choose a local model. Set <code>OLLAMA_NO_CLOUD=1</code> in the Ollama service environment, restart it and look for <code>Ollama cloud disabled: true</code> in the log. This switch controls Ollama only. Check the workspace model, embedding provider and vector store in AnythingLLM separately. Turn off web search and external tools for this test. Disconnect from the internet, import a non-sensitive sample and ask for a passage with a citation. Verify the passage against the file. Success shows the workflow can run offline, not that it never sends requests when connected.</p><p>Inside Docker, localhost refers to the container. On Docker Desktop try <code>http://host.docker.internal:11434</code> and check that the host service accepts traffic from the container. Do not expose the port to the public internet to fix a connection error.</p><p>If short prompts work but long documents lose detail, inspect the retrieved passages first. Run <code>ollama ps</code> while the model is loaded to check the actual context and processor allocation. Missing passages point to workspace ingestion or retrieval. If the right passage was retrieved, check whether chat history and other chunks crowded it out. A larger context needs more memory.</p><p><a href="https://docs.anythingllm.com/installation-docker/localhost" rel="nofollow">AnythingLLM Docker</a> · <a href="https://docs.ollama.com/faq" rel="nofollow">Ollama FAQ</a> · <a href="https://docs.ollama.com/context-length" rel="nofollow">Context length</a></p>
 <ul>
 <li>Ask a basic question that does not require uploaded files.</li>
 <li>Check response speed.</li>
